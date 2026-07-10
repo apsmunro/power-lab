@@ -2,11 +2,12 @@
  * Power vs sample size, as a family of curves for nearby effect sizes.
  * Hand-rolled SVG: no chart library needed for a scaffold, and every
  * pixel is derived from design.power() so the chart cannot disagree
- * with the readout.
+ * with the readout. Which parameter is "the sample size" and which is
+ * "the effect" comes from the design itself.
  */
 
 import { useMemo } from "react";
-import type { Design, ParamValues } from "../lib/design";
+import type { Design, EffectVariant, ParamValues } from "../lib/design";
 
 interface Props {
   design: Design;
@@ -21,25 +22,40 @@ const M = { top: 18, right: 86, bottom: 44, left: 52 };
 const PW = W - M.left - M.right;
 const PH = H - M.top - M.bottom;
 
-const D_MULTIPLIERS = [0.75, 1, 1.25];
+function defaultVariants(design: Design, values: ParamValues): EffectVariant[] {
+  const spec = design.params.find((p) => p.id === design.effectParam)!;
+  const sym = spec.symbol ?? spec.id;
+  return [0.75, 1, 1.25].map((m) => {
+    const e = values[design.effectParam] * m;
+    return {
+      label: `${sym} = ${e.toFixed(2)}`,
+      main: m === 1,
+      values: { ...values, [design.effectParam]: e },
+    };
+  });
+}
 
 export function PowerCurve({ design, values, targetPower }: Props) {
-  const nCurrent = values.n1;
-  const nMax = Math.max(40, Math.ceil(nCurrent * 1.8));
-  const nMin = 2;
+  const xId = design.sampleParam;
+  const xSpec = design.params.find((p) => p.id === xId)!;
+  const nCurrent = values[xId];
+  const nMin = xSpec.min;
+  const nMax = Math.max(nMin + 20, Math.ceil(nCurrent * 1.8));
 
   const curves = useMemo(() => {
+    const variants = design.effectVariants
+      ? design.effectVariants(values)
+      : defaultVariants(design, values);
     const steps = 90;
-    return D_MULTIPLIERS.map((m) => {
-      const d = values.d * m;
+    return variants.map((v) => {
       const pts: [number, number][] = [];
       for (let i = 0; i <= steps; i++) {
         const n = nMin + ((nMax - nMin) * i) / steps;
-        pts.push([n, design.power({ ...values, n1: n, d })]);
+        pts.push([n, design.power({ ...v.values, [xId]: n })]);
       }
-      return { d, main: m === 1, pts };
+      return { ...v, pts };
     });
-  }, [design, values, nMax]);
+  }, [design, values, xId, nMin, nMax]);
 
   const x = (n: number) => M.left + ((n - nMin) / (nMax - nMin)) * PW;
   const y = (p: number) => M.top + (1 - p) * PH;
@@ -47,7 +63,9 @@ export function PowerCurve({ design, values, targetPower }: Props) {
   const currentPower = design.power(values);
 
   const path = (pts: [number, number][]) =>
-    pts.map(([n, p], i) => `${i === 0 ? "M" : "L"}${x(n).toFixed(1)},${y(p).toFixed(1)}`).join("");
+    pts
+      .map(([n, p], i) => `${i === 0 ? "M" : "L"}${x(n).toFixed(1)},${y(p).toFixed(1)}`)
+      .join("");
 
   // Right-edge labels: push apart when curves converge near 100%.
   const labelYs = useMemo(() => {
@@ -68,11 +86,15 @@ export function PowerCurve({ design, values, targetPower }: Props) {
     const ticks: number[] = [];
     for (let t = Math.ceil(nMin / step) * step; t <= nMax; t += step) ticks.push(t);
     return ticks;
-  }, [nMax]);
+  }, [nMin, nMax]);
 
   return (
     <figure className="curve">
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Power against sample size per group, for the chosen effect size and effects 25% smaller and larger">
+      <svg
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label="Power against sample size, for the chosen effect size and nearby alternatives"
+      >
         {/* y gridlines + labels */}
         {[0, 0.25, 0.5, 0.75, 1].map((p) => (
           <g key={p}>
@@ -89,7 +111,7 @@ export function PowerCurve({ design, values, targetPower }: Props) {
           </text>
         ))}
         <text x={M.left + PW / 2} y={H - 6} className="axis-label" textAnchor="middle">
-          n per group (group 1)
+          {xSpec.label}
         </text>
 
         {targetPower !== undefined && (
@@ -103,14 +125,14 @@ export function PowerCurve({ design, values, targetPower }: Props) {
         )}
 
         {curves.map((c, i) => (
-          <g key={c.d}>
+          <g key={c.label}>
             <path d={path(c.pts)} className={c.main ? "curve-main" : "curve-side"} />
             <text
               x={W - M.right + 6}
               y={labelYs[i] + 4}
               className={c.main ? "curve-label main" : "curve-label"}
             >
-              d = {c.d.toFixed(2)}
+              {c.label}
             </text>
           </g>
         ))}

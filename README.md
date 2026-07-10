@@ -54,10 +54,12 @@ in the UI.
 
 ## Roadmap
 
-1. **(done — this scaffold)** Registry + generic inverter + two-sample
-   t-test end to end, with power curve and audit panel.
-2. Tier 1 designs: paired/one-sample t, one and two proportions,
-   correlation, one-way ANOVA, regression; design picker UI.
+1. **(done)** Registry + generic inverter + two-sample t-test end to
+   end, with power curve and audit panel.
+2. **(done)** Tier 1 designs: paired t, two proportions (with
+   continuity correction), correlation, one-way ANOVA; design picker
+   UI. Still to come in this tier: regression R²-increment, one-sample
+   variants, multi-arm allocation.
 3. webR Tier 2: simulation designs (crossover, cluster with ICC
    uncertainty, stepped-wedge) with progress and caching.
 4. Time-to-event (events-driven, accrual/follow-up/dropout) and

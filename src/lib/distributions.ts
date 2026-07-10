@@ -97,3 +97,77 @@ export function noncentralTSF(c: number, df: number, delta: number): number {
   const p = sum * halfWidth;
   return Math.min(1, Math.max(0, p));
 }
+
+/** Standard normal quantile, by bisection on normCdf. */
+export function normQuantile(p: number): number {
+  if (p <= 0 || p >= 1) throw new Error(`normQuantile: p=${p} out of (0,1)`);
+  const root = bisect((z) => normCdf(z) - p, -12, 12, 1e-12);
+  if (root === null) throw new Error("normQuantile: bracketing failed");
+  return root;
+}
+
+/** Central F CDF, via the regularized incomplete beta function. */
+export function fCdf(x: number, df1: number, df2: number): number {
+  if (x <= 0) return 0;
+  const y = (df1 * x) / (df1 * x + df2);
+  return incBeta(df1 / 2, df2 / 2, y);
+}
+
+/** Central F quantile, by bisection on fCdf. */
+export function fQuantile(p: number, df1: number, df2: number): number {
+  if (p <= 0 || p >= 1) throw new Error(`fQuantile: p=${p} out of (0,1)`);
+  let hi = 2;
+  while (fCdf(hi, df1, df2) < p && hi < 1e12) hi *= 2;
+  const root = bisect((x) => fCdf(x, df1, df2) - p, 0, hi, 1e-12);
+  if (root === null) throw new Error("fQuantile: bracketing failed");
+  return root;
+}
+
+/**
+ * Noncentral F CDF: P(F ≤ x) with numerator df1, denominator df2 and
+ * noncentrality lambda. Standard Poisson mixture of central beta terms,
+ *   P(F ≤ x) = Σ_j Pois(λ/2)_j · I_y(df1/2 + j, df2/2),
+ *   y = df1·x / (df1·x + df2),
+ * summed outward from the largest Poisson weight so it stays fast and
+ * stable even when lambda is large.
+ */
+export function noncentralFCdf(
+  x: number,
+  df1: number,
+  df2: number,
+  lambda: number,
+): number {
+  if (x <= 0) return 0;
+  const y = (df1 * x) / (df1 * x + df2);
+  if (lambda <= 0) return incBeta(df1 / 2, df2 / 2, y);
+  const half = lambda / 2;
+  const j0 = Math.max(0, Math.floor(half));
+  const logW0 = -half + j0 * Math.log(half) - lgamma(j0 + 1);
+  const w0 = Math.exp(logW0);
+  let sum = 0;
+  // From the modal weight downward…
+  let w = w0;
+  for (let j = j0; j >= 0; j--) {
+    sum += w * incBeta(df1 / 2 + j, df2 / 2, y);
+    if (w < 1e-17 && j < j0) break;
+    w *= j / half; // Pois(j−1) = Pois(j) · j / (λ/2)
+  }
+  // …and upward.
+  w = (w0 * half) / (j0 + 1);
+  for (let j = j0 + 1; ; j++) {
+    sum += w * incBeta(df1 / 2 + j, df2 / 2, y);
+    if (w < 1e-17) break;
+    w *= half / (j + 1);
+  }
+  return Math.min(1, Math.max(0, sum));
+}
+
+/** Noncentral F survival function, P(F > x). */
+export function noncentralFSF(
+  x: number,
+  df1: number,
+  df2: number,
+  lambda: number,
+): number {
+  return 1 - noncentralFCdf(x, df1, df2, lambda);
+}

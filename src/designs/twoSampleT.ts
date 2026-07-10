@@ -77,6 +77,7 @@ export const twoSampleT: Design = {
       solveMin: 0.001,
       solveMax: 5,
       format: fmt2,
+      symbol: "d",
     },
     {
       id: "alpha",
@@ -102,6 +103,8 @@ export const twoSampleT: Design = {
     },
   ],
   solvables: ["n1", "d"],
+  sampleParam: "n1",
+  effectParam: "d",
   power: twoSampleTPower,
   describeN(v) {
     const n1 = Math.ceil(v.n1);

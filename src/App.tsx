@@ -1,26 +1,37 @@
 import { useMemo, useState } from "react";
-import type { ParamValues } from "./lib/design";
+import type { Design, ParamValues } from "./lib/design";
 import { solveForParam } from "./lib/solve";
-import { twoSampleT } from "./designs/twoSampleT";
+import { designs } from "./designs";
 import { ParamControl } from "./components/ParamControl";
 import { PowerCurve } from "./components/PowerCurve";
 import { AuditPanel } from "./components/AuditPanel";
 
-const design = twoSampleT;
-
 type SolveTarget = "power" | string;
 
-const defaults: ParamValues = Object.fromEntries(
-  design.params.map((p) => [p.id, p.default]),
-);
+const defaultsOf = (d: Design): ParamValues =>
+  Object.fromEntries(d.params.map((p) => [p.id, p.default]));
 
 export default function App() {
+  const [designId, setDesignId] = useState(designs[0].id);
   const [solveFor, setSolveFor] = useState<SolveTarget>("power");
-  const [values, setValues] = useState<ParamValues>(defaults);
+  const [valuesByDesign, setValuesByDesign] = useState<
+    Record<string, ParamValues>
+  >(() => Object.fromEntries(designs.map((d) => [d.id, defaultsOf(d)])));
   const [targetPower, setTargetPower] = useState(0.8);
 
+  const design = designs.find((d) => d.id === designId)!;
+  const values = valuesByDesign[designId];
+
   const setValue = (id: string, x: number) =>
-    setValues((v) => ({ ...v, [id]: x }));
+    setValuesByDesign((all) => ({
+      ...all,
+      [designId]: { ...all[designId], [id]: x },
+    }));
+
+  const pickDesign = (id: string) => {
+    setDesignId(id);
+    setSolveFor("power");
+  };
 
   const result = useMemo(() => {
     if (solveFor === "power") {
@@ -41,7 +52,7 @@ export default function App() {
       achieved,
       valuesAtSolution: { ...values, [solveFor]: solved },
     };
-  }, [solveFor, values, targetPower]);
+  }, [design, solveFor, values, targetPower]);
 
   const solveOptions = [
     { id: "power", label: "Power" },
@@ -60,6 +71,18 @@ export default function App() {
           direction, with the working shown.
         </p>
       </header>
+
+      <div className="design-picker segmented wrap">
+        {designs.map((d) => (
+          <button
+            key={d.id}
+            className={d.id === designId ? "active" : ""}
+            onClick={() => pickDesign(d.id)}
+          >
+            {d.name}
+          </button>
+        ))}
+      </div>
 
       <div className="design-title">
         <h2>{design.name}</h2>
@@ -103,7 +126,7 @@ export default function App() {
             .filter((p) => p.id !== solveFor)
             .map((p) => (
               <ParamControl
-                key={p.id}
+                key={`${designId}-${p.id}`}
                 spec={p}
                 value={values[p.id]}
                 onChange={(x) => setValue(p.id, x)}
@@ -166,9 +189,11 @@ export default function App() {
 
       <footer>
         <p>
-          Phase 1 scaffold — one design, the full pattern. Validated against
-          R&nbsp;<code>pwr</code> and Cohen (1988); see the test files in the
-          audit panel notes.
+          Five analytic designs, each validated against R&nbsp;
+          <code>pwr</code>, Cohen (1988), or Fleiss et al.; tolerances are
+          stated in the <code>*.test.ts</code> file beside each engine.
+          Time-to-event, cluster, and crossover designs are next on the
+          roadmap.
         </p>
       </footer>
     </div>

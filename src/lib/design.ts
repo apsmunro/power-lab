@@ -33,6 +33,16 @@ export interface ParamSpec {
   solveMax?: number;
   /** Format a value for display. */
   format?: (x: number) => string;
+  /** Short mathematical symbol (d, f, r, Δ) used in chart labels. */
+  symbol?: string;
+}
+
+/** One line on the power curve: a nearby what-if scenario. */
+export interface EffectVariant {
+  label: string;
+  /** True for the user's actual settings (drawn solid). */
+  main?: boolean;
+  values: ParamValues;
 }
 
 export interface Design {
@@ -54,4 +64,14 @@ export interface Design {
   describeN(values: ParamValues): string;
   /** Plain-text statement of the formula, for the audit panel. */
   formula: string;
+  /** Param id used as the x axis of the power curve (a sample size). */
+  sampleParam: string;
+  /** Param id treated as "the effect" for curve variants. */
+  effectParam: string;
+  /**
+   * Nearby scenarios drawn as faint companion curves. Defaults to the
+   * effect parameter scaled by 0.75 / 1 / 1.25; designs where the
+   * effect is not a simple scale (e.g. two proportions) override this.
+   */
+  effectVariants?(values: ParamValues): EffectVariant[];
 }

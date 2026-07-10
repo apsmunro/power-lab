@@ -109,6 +109,18 @@ header h1 {
   font-size: 13px;
 }
 
+.segmented.wrap {
+  flex-wrap: wrap;
+}
+
+.design-picker {
+  margin-top: 28px;
+}
+
+.design-picker button {
+  font-weight: 600;
+}
+
 .layout {
   display: grid;
   grid-template-columns: 340px 1fr;

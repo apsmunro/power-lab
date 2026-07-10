@@ -7,6 +7,8 @@ import { niMeans } from "./niMeans";
 import { equivalenceMeans } from "./equivalenceMeans";
 import { survival } from "./survival";
 import { clusterContinuous } from "./clusterContinuous";
+import { crossover } from "./crossover";
+import { steppedWedge } from "./steppedWedge";
 import { correlation } from "./correlation";
 import { oneWayAnova } from "./oneWayAnova";
 
@@ -19,6 +21,8 @@ export const designs: Design[] = [
   equivalenceMeans,
   survival,
   clusterContinuous,
+  crossover,
+  steppedWedge,
   correlation,
   oneWayAnova,
 ];

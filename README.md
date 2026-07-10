@@ -19,15 +19,23 @@ power is monotone in each input, every "flipped" calculation (required N,
 detectable effect) is the *same* function inverted by bisection
 (`src/lib/solve.ts`). There are no per-direction formulas to keep in sync.
 
-Two engine tiers are planned:
+Two engine layers:
 
-- **Tier 1 — analytic, TypeScript** (this repo, live sliders): designs with
-  closed forms via noncentral t/F/chi-square — t-tests, proportions,
-  correlation, ANOVA, regression, survival via Schoenfeld, cluster
-  randomized via design effect.
-- **Tier 2 — simulation, webR** (later phase): crossover with carryover,
-  stepped-wedge, and other designs with nuisance structure; a compute
-  button rather than a slider.
+- **Analytic, TypeScript** (live sliders): every design's power comes
+  from a closed form or exact quadrature — noncentral t/F, normal
+  approximations, GLS variances.
+- **Simulation, TypeScript** (the "verify by simulation" panel):
+  designs that implement `simulate()` can run thousands of complete
+  fake trials — data generated under the current settings by a seeded
+  RNG (`lib/rng.ts`, xoshiro128**), analysed by the design's actual
+  test — and compare the rejection fraction to the analytic answer.
+  The two numbers come from unrelated code, so agreement is evidence.
+
+An earlier plan ran the simulation tier in webR. Dropped: the analyses
+these designs need (t-tests on differences, known-variance GLS) are
+small enough to implement and validate directly, and native TypeScript
+keeps 20,000-trial runs under a second, works offline, and leaves the
+simulation code readable in the audit panel like everything else.
 
 ## Auditability
 
@@ -64,8 +72,13 @@ in the UI.
    survival with uniform accrual and follow-up; no dropout model yet)
    and cluster randomized continuous (design effect, cluster-level df,
    with the ICC ceiling surfaced when solving for cluster size).
-3. webR Tier 2: simulation designs (crossover, cluster with ICC
-   uncertainty, stepped-wedge) with progress and caching.
+3. **(done)** Simulation tier, native TypeScript: crossover 2×2
+   (analytic engine anchored to the t engine exactly; subject-level
+   simulation with a period effect the analysis must remove) and
+   stepped wedge (Hussey & Hughes 2007 closed form, proven equal to
+   explicit GLS to 1e-9; simulation runs the actual GLS with a secular
+   time trend baked in). "Verify by simulation" panel on every design
+   with a simulate() method, seeded and reproducible.
 4. **(done)** Non-inferiority margins for rates (Blackwelder) and
    means (shifted-null noncentral t, anchored by exact agreement with
    the one-sided t engine at Δ = 0); equivalence (TOST) via an exact

@@ -8,6 +8,8 @@
  * curves — is generic code driven by this interface.
  */
 
+import type { Rng } from "./rng";
+
 export type ParamValues = Record<string, number>;
 
 export interface ParamChoice {
@@ -80,4 +82,11 @@ export interface Design {
    * effect is not a simple scale (e.g. two proportions) override this.
    */
   effectVariants?(values: ParamValues): EffectVariant[];
+  /**
+   * One simulated trial at the current values: generate data with the
+   * given RNG, run the design's actual analysis, return whether H0
+   * was rejected. The rejection fraction over many runs must converge
+   * on power() — the "verify by simulation" panel shows both.
+   */
+  simulate?(values: ParamValues, rng: Rng): boolean;
 }

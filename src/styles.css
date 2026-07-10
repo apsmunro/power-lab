@@ -325,19 +325,118 @@ figcaption {
   margin-top: 4px;
 }
 
-/* Sensitivity map */
+/* Sensitivity map + simulation panel */
 
-.sensmap {
+.sensmap,
+.simpanel {
   margin-top: 24px;
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--card);
 }
 
-.sensmap > summary {
+.sensmap > summary,
+.simpanel > summary {
   padding: 14px 20px;
   cursor: pointer;
   font-weight: 600;
+}
+
+.simpanel-body {
+  padding: 0 20px 18px;
+  max-width: 72ch;
+}
+
+.simpanel-intro {
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin: 0 0 12px;
+}
+
+.simpanel-controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.simpanel-controls select {
+  font: inherit;
+  font-size: 13.5px;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--card);
+}
+
+.simpanel-run {
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.simpanel-run:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.simpanel-run:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+
+.simbar {
+  margin-top: 12px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.simbar-fill {
+  height: 100%;
+  background: var(--accent);
+  transition: width 120ms linear;
+}
+
+.simpanel-result {
+  margin-top: 14px;
+}
+
+.simpanel-numbers {
+  font-variant-numeric: tabular-nums;
+  font-size: 15px;
+}
+
+.simpanel-est {
+  font-size: 22px;
+  font-weight: 650;
+  color: var(--solved);
+}
+
+.simpanel-ok {
+  margin-top: 6px;
+  font-size: 13.5px;
+  color: var(--accent);
+}
+
+.simpanel-bad {
+  margin-top: 6px;
+  font-size: 13.5px;
+  color: var(--clay, #b4552d);
+  font-weight: 600;
+}
+
+.simpanel-seed {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
 }
 
 .sensmap-body {

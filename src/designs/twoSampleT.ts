@@ -14,6 +14,7 @@
  */
 
 import type { Design, ParamValues } from "../lib/design";
+import type { Rng } from "../lib/rng";
 import { tQuantile, noncentralTSF } from "../lib/distributions";
 
 export function twoSampleTPower(v: ParamValues): number {
@@ -115,4 +116,29 @@ export const twoSampleT: Design = {
     "df = n1 + n2 − 2;  ncp = d·√(n1·n2/(n1+n2));  " +
     "power = P(T > t[1−α/2, df]) + P(T < −t[1−α/2, df]) with T ~ noncentral t(df, ncp). " +
     "One-sided tests use t[1−α, df] and the first term only.",
+  simulate(v: ParamValues, rng: Rng): boolean {
+    const n1 = Math.round(v.n1);
+    const n2 = Math.round(v.ratio * v.n1);
+    let s1 = 0;
+    let q1 = 0;
+    let s2 = 0;
+    let q2 = 0;
+    for (let i = 0; i < n1; i++) {
+      const x = rng.normal();
+      s1 += x;
+      q1 += x * x;
+    }
+    for (let i = 0; i < n2; i++) {
+      const x = v.d + rng.normal();
+      s2 += x;
+      q2 += x * x;
+    }
+    const m1 = s1 / n1;
+    const m2 = s2 / n2;
+    const df = n1 + n2 - 2;
+    const pooled = (q1 - n1 * m1 * m1 + (q2 - n2 * m2 * m2)) / df;
+    const t = (m2 - m1) / Math.sqrt(pooled * (1 / n1 + 1 / n2));
+    if (v.tails === 2) return Math.abs(t) > tQuantile(1 - v.alpha / 2, df);
+    return t > tQuantile(1 - v.alpha, df);
+  },
 };

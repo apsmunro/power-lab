@@ -14,6 +14,8 @@ import niMeansSrc from "../designs/niMeans.ts?raw";
 import equivalenceMeansSrc from "../designs/equivalenceMeans.ts?raw";
 import survivalSrc from "../designs/survival.ts?raw";
 import clusterContinuousSrc from "../designs/clusterContinuous.ts?raw";
+import crossoverSrc from "../designs/crossover.ts?raw";
+import steppedWedgeSrc from "../designs/steppedWedge.ts?raw";
 import correlationSrc from "../designs/correlation.ts?raw";
 import oneWayAnovaSrc from "../designs/oneWayAnova.ts?raw";
 import distributionsSrc from "../lib/distributions.ts?raw";
@@ -35,6 +37,8 @@ const designSources: Record<string, { file: string; src: string }> = {
     file: "clusterContinuous.ts",
     src: clusterContinuousSrc,
   },
+  crossover: { file: "crossover.ts", src: crossoverSrc },
+  "stepped-wedge": { file: "steppedWedge.ts", src: steppedWedgeSrc },
   correlation: { file: "correlation.ts", src: correlationSrc },
   "one-way-anova": { file: "oneWayAnova.ts", src: oneWayAnovaSrc },
 };

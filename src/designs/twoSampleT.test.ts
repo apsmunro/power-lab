@@ -17,6 +17,7 @@ import { describe, it, expect } from "vitest";
 import { twoSampleT } from "./twoSampleT";
 import { solveForParam } from "../lib/solve";
 import { normCdf } from "../lib/special";
+import { makeRng } from "../lib/rng";
 
 const base = { n1: 30, ratio: 1, d: 0.5, alpha: 0.05, tails: 2 };
 
@@ -110,5 +111,19 @@ describe("two-sample t power: properties", () => {
   it("power at the null (d → 0) is alpha", () => {
     const p = twoSampleT.power({ ...base, d: 0.0000001 });
     expect(p).toBeCloseTo(0.05, 4);
+  });
+
+  it("20,000 simulated trials reproduce the analytic power", () => {
+    const values = { ...base, n1: 40, ratio: 1.5 };
+    const analytic = twoSampleT.power(values);
+    const rng = makeRng(1959);
+    const runs = 20000;
+    let rejects = 0;
+    for (let i = 0; i < runs; i++) {
+      if (twoSampleT.simulate!(values, rng)) rejects++;
+    }
+    const estimate = rejects / runs;
+    const mcErr = 3 * Math.sqrt((analytic * (1 - analytic)) / runs);
+    expect(Math.abs(estimate - analytic)).toBeLessThan(mcErr + 0.002);
   });
 });

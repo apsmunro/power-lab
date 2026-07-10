@@ -6,6 +6,7 @@ import { designs } from "./designs";
 import { ParamControl } from "./components/ParamControl";
 import { PowerCurve } from "./components/PowerCurve";
 import { SensitivityMap } from "./components/SensitivityMap";
+import { SimulationPanel } from "./components/SimulationPanel";
 import { AuditPanel } from "./components/AuditPanel";
 
 type SolveTarget = "power" | string;
@@ -238,6 +239,18 @@ export default function App() {
           />
         )}
       </details>
+
+      {design.simulate && (
+        <details className="simpanel">
+          <summary>Verify by simulation</summary>
+          <SimulationPanel
+            design={design}
+            values={
+              result.kind === "solved" ? result.valuesAtSolution : values
+            }
+          />
+        </details>
+      )}
 
       <AuditPanel design={design} />
 

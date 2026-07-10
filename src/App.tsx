@@ -1,6 +1,7 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { Design, ParamValues } from "./lib/design";
 import { solveForParam } from "./lib/solve";
+import { decodeState, encodeState } from "./lib/urlState";
 import { designs } from "./designs";
 import { ParamControl } from "./components/ParamControl";
 import { PowerCurve } from "./components/PowerCurve";
@@ -11,16 +12,39 @@ type SolveTarget = "power" | string;
 const defaultsOf = (d: Design): ParamValues =>
   Object.fromEntries(d.params.map((p) => [p.id, p.default]));
 
+const fromUrl = decodeState(window.location.hash, designs);
+
 export default function App() {
-  const [designId, setDesignId] = useState(designs[0].id);
-  const [solveFor, setSolveFor] = useState<SolveTarget>("power");
+  const [designId, setDesignId] = useState(fromUrl?.designId ?? designs[0].id);
+  const [solveFor, setSolveFor] = useState<SolveTarget>(
+    fromUrl?.solveFor ?? "power",
+  );
   const [valuesByDesign, setValuesByDesign] = useState<
     Record<string, ParamValues>
-  >(() => Object.fromEntries(designs.map((d) => [d.id, defaultsOf(d)])));
-  const [targetPower, setTargetPower] = useState(0.8);
+  >(() => {
+    const byDesign = Object.fromEntries(
+      designs.map((d) => [d.id, defaultsOf(d)]),
+    );
+    if (fromUrl) byDesign[fromUrl.designId] = fromUrl.values;
+    return byDesign;
+  });
+  const [targetPower, setTargetPower] = useState(fromUrl?.targetPower ?? 0.8);
+  const [copied, setCopied] = useState(false);
 
   const design = designs.find((d) => d.id === designId)!;
   const values = valuesByDesign[designId];
+
+  // Keep the URL in sync so the address bar is always a shareable link.
+  useEffect(() => {
+    const hash = encodeState({ designId, solveFor, targetPower, values });
+    window.history.replaceState(null, "", "#" + hash);
+  }, [designId, solveFor, targetPower, values]);
+
+  const copyLink = async () => {
+    await navigator.clipboard.writeText(window.location.href);
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 1600);
+  };
 
   const setValue = (id: string, x: number) =>
     setValuesByDesign((all) => ({
@@ -102,6 +126,9 @@ export default function App() {
             </button>
           ))}
         </div>
+        <button className="copy-link" onClick={copyLink}>
+          {copied ? "Link copied" : "Copy link to this calculation"}
+        </button>
       </div>
 
       <div className="layout">

@@ -121,6 +121,28 @@ header h1 {
   font-weight: 600;
 }
 
+.copy-link {
+  margin-left: auto;
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 6px;
+  padding: 7px 12px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.copy-link:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.copy-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
 .layout {
   display: grid;
   grid-template-columns: 340px 1fr;

@@ -9,6 +9,8 @@ import type { Design } from "../lib/design";
 import twoSampleTSrc from "../designs/twoSampleT.ts?raw";
 import pairedTSrc from "../designs/pairedT.ts?raw";
 import twoProportionsSrc from "../designs/twoProportions.ts?raw";
+import niProportionsSrc from "../designs/niProportions.ts?raw";
+import niMeansSrc from "../designs/niMeans.ts?raw";
 import survivalSrc from "../designs/survival.ts?raw";
 import clusterContinuousSrc from "../designs/clusterContinuous.ts?raw";
 import correlationSrc from "../designs/correlation.ts?raw";
@@ -21,6 +23,8 @@ const designSources: Record<string, { file: string; src: string }> = {
   "two-sample-t": { file: "twoSampleT.ts", src: twoSampleTSrc },
   "paired-t": { file: "pairedT.ts", src: pairedTSrc },
   "two-proportions": { file: "twoProportions.ts", src: twoProportionsSrc },
+  "ni-proportions": { file: "niProportions.ts", src: niProportionsSrc },
+  "ni-means": { file: "niMeans.ts", src: niMeansSrc },
   survival: { file: "survival.ts", src: survivalSrc },
   "cluster-continuous": {
     file: "clusterContinuous.ts",

@@ -9,6 +9,8 @@ import type { Design } from "../lib/design";
 import twoSampleTSrc from "../designs/twoSampleT.ts?raw";
 import pairedTSrc from "../designs/pairedT.ts?raw";
 import twoProportionsSrc from "../designs/twoProportions.ts?raw";
+import survivalSrc from "../designs/survival.ts?raw";
+import clusterContinuousSrc from "../designs/clusterContinuous.ts?raw";
 import correlationSrc from "../designs/correlation.ts?raw";
 import oneWayAnovaSrc from "../designs/oneWayAnova.ts?raw";
 import distributionsSrc from "../lib/distributions.ts?raw";
@@ -19,6 +21,11 @@ const designSources: Record<string, { file: string; src: string }> = {
   "two-sample-t": { file: "twoSampleT.ts", src: twoSampleTSrc },
   "paired-t": { file: "pairedT.ts", src: pairedTSrc },
   "two-proportions": { file: "twoProportions.ts", src: twoProportionsSrc },
+  survival: { file: "survival.ts", src: survivalSrc },
+  "cluster-continuous": {
+    file: "clusterContinuous.ts",
+    src: clusterContinuousSrc,
+  },
   correlation: { file: "correlation.ts", src: correlationSrc },
   "one-way-anova": { file: "oneWayAnova.ts", src: oneWayAnovaSrc },
 };

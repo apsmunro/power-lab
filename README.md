@@ -60,10 +60,15 @@ in the UI.
    continuity correction), correlation, one-way ANOVA; design picker
    UI. Still to come in this tier: regression R²-increment, one-sample
    variants, multi-arm allocation.
+2b. **(done)** Time-to-event (Schoenfeld events → N through exponential
+   survival with uniform accrual and follow-up; no dropout model yet)
+   and cluster randomized continuous (design effect, cluster-level df,
+   with the ICC ceiling surfaced when solving for cluster size).
 3. webR Tier 2: simulation designs (crossover, cluster with ICC
    uncertainty, stepped-wedge) with progress and caching.
-4. Time-to-event (events-driven, accrual/follow-up/dropout) and
-   non-inferiority/equivalence margins.
+4. Non-inferiority/equivalence margins; dropout (censoring hazard) for
+   the time-to-event design; cluster designs with binary outcomes and
+   unequal cluster sizes.
 5. Shareable parameter URLs, PDF report export, sensitivity heatmaps.
 
 ## Commands

@@ -189,11 +189,11 @@ export default function App() {
 
       <footer>
         <p>
-          Five analytic designs, each validated against R&nbsp;
-          <code>pwr</code>, Cohen (1988), or Fleiss et al.; tolerances are
-          stated in the <code>*.test.ts</code> file beside each engine.
-          Time-to-event, cluster, and crossover designs are next on the
-          roadmap.
+          Seven analytic designs, each validated against published
+          references (R&nbsp;<code>pwr</code>, Cohen, Fleiss, Schoenfeld,
+          Donner &amp; Klar); tolerances are stated in the{" "}
+          <code>*.test.ts</code> file beside each engine. Crossover and
+          stepped-wedge designs arrive with the simulation tier.
         </p>
       </footer>
     </div>

@@ -4,6 +4,7 @@ import { pairedT } from "./pairedT";
 import { twoProportions } from "./twoProportions";
 import { niProportions } from "./niProportions";
 import { niMeans } from "./niMeans";
+import { equivalenceMeans } from "./equivalenceMeans";
 import { survival } from "./survival";
 import { clusterContinuous } from "./clusterContinuous";
 import { correlation } from "./correlation";
@@ -15,6 +16,7 @@ export const designs: Design[] = [
   twoProportions,
   niProportions,
   niMeans,
+  equivalenceMeans,
   survival,
   clusterContinuous,
   correlation,

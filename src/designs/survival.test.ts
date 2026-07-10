@@ -12,7 +12,12 @@
  */
 
 import { describe, it, expect } from "vitest";
-import { survival, eventProb, expectedEvents } from "./survival";
+import {
+  survival,
+  eventProb,
+  eventProbWithDropout,
+  expectedEvents,
+} from "./survival";
 import { solveForParam } from "../lib/solve";
 
 const base = {
@@ -22,6 +27,7 @@ const base = {
   median1: 12,
   accrual: 24,
   followup: 12,
+  dropout12: 0,
   alpha: 0.05,
   tails: 2,
 };
@@ -102,6 +108,38 @@ describe("time-to-event power (Schoenfeld)", () => {
     const rh = solveForParam(survival, "hr", 0.8, base);
     expect(rh.value).not.toBeNull();
     expect(survival.power({ ...base, hr: rh.value! })).toBeCloseTo(0.8, 6);
+  });
+
+  it("dropout thins events and demands more participants", () => {
+    // Hand check: median 12 (λ = ln2/12), 30% dropout by 12 months
+    // (λd = −ln(0.7)/12), instant accrual, f = 12:
+    // P = λ/(λ+λd)·(1 − e^(−(λ+λd)·12)) = 0.6603·0.6500 = 0.4292.
+    const lambda = Math.LN2 / 12;
+    const ld = -Math.log(0.7) / 12;
+    expect(eventProbWithDropout(lambda, ld, 1e-6, 12)).toBeCloseTo(
+      0.4292,
+      3,
+    );
+
+    // Zero dropout reduces to the plain formula.
+    expect(eventProbWithDropout(lambda, 0, 24, 12)).toBeCloseTo(
+      eventProb(lambda, 24, 12),
+      12,
+    );
+
+    // Power falls monotonically with dropout, and required n rises.
+    let prev = 1;
+    for (const dropout12 of [0, 0.1, 0.2, 0.4]) {
+      const p = survival.power({ ...base, dropout12 });
+      expect(p).toBeLessThan(prev);
+      prev = p;
+    }
+    const clean = solveForParam(survival, "n1", 0.8, base);
+    const leaky = solveForParam(survival, "n1", 0.8, {
+      ...base,
+      dropout12: 0.2,
+    });
+    expect(leaky.value!).toBeGreaterThan(clean.value!);
   });
 
   it("longer follow-up means fewer participants for the same power", () => {

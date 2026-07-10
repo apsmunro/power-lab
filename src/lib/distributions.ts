@@ -98,6 +98,44 @@ export function noncentralTSF(c: number, df: number, delta: number): number {
   return Math.min(1, Math.max(0, p));
 }
 
+/**
+ * Joint noncentral t probability for TOST (equivalence) power:
+ *   P(T1 > c AND T2 < −c)
+ * where T1 = (Z + d1)/S and T2 = (Z + d2)/S share the same Z ~ N(0,1)
+ * and S = sqrt(V/df) — as the two one-sided test statistics do, since
+ * they use the same estimated SE. Given S = s the event is
+ *   c·s − d1 < Z < −c·s − d2,
+ * with probability max(0, Φ(−c·s − d2) − Φ(c·s − d1)); integrate over
+ * the density of S exactly as in noncentralTSF. The usual
+ * "sum of two powers − 1" formula is the large-df limit of this.
+ */
+export function noncentralTJointProb(
+  c: number,
+  df: number,
+  d1: number,
+  d2: number,
+): number {
+  if (df <= 0) return NaN;
+  const sd = 1 / Math.sqrt(2 * df);
+  const lo = Math.max(0, 1 - 14 * sd);
+  const hi = 1 + 14 * sd + 4 / df;
+  const halfWidth = (hi - lo) / 2;
+  const mid = (lo + hi) / 2;
+  const logNorm =
+    (1 - df / 2) * Math.LN2 + (df / 2) * Math.log(df) - lgamma(df / 2);
+  let sum = 0;
+  for (let i = 0; i < GL.x.length; i++) {
+    const s = mid + halfWidth * GL.x[i];
+    if (s <= 0) continue;
+    const band = normCdf(-c * s - d2) - normCdf(c * s - d1);
+    if (band <= 0) continue;
+    const logDens = logNorm + (df - 1) * Math.log(s) - (df * s * s) / 2;
+    sum += GL.w[i] * Math.exp(logDens) * band;
+  }
+  const p = sum * halfWidth;
+  return Math.min(1, Math.max(0, p));
+}
+
 /** Standard normal quantile, by bisection on normCdf. */
 export function normQuantile(p: number): number {
   if (p <= 0 || p >= 1) throw new Error(`normQuantile: p=${p} out of (0,1)`);

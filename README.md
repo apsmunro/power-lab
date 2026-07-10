@@ -68,9 +68,11 @@ in the UI.
    uncertainty, stepped-wedge) with progress and caching.
 4. **(done)** Non-inferiority margins for rates (Blackwelder) and
    means (shifted-null noncentral t, anchored by exact agreement with
-   the one-sided t engine at Δ = 0). Still to come: equivalence
-   (TOST), dropout (censoring hazard) for time-to-event, cluster
-   designs with binary outcomes and unequal cluster sizes.
+   the one-sided t engine at Δ = 0); equivalence (TOST) via an exact
+   joint noncentral t probability rather than the usual sum-minus-one
+   approximation; exponential dropout for time-to-event. Still to
+   come: cluster designs with binary outcomes and unequal cluster
+   sizes.
 5. **(partly done)** Shareable parameter URLs shipped: the address bar
    always encodes the full calculation, with a copy-link button;
    decoding is defensive (unknown designs/params ignored, values

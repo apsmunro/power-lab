@@ -12,8 +12,13 @@
  * The control hazard comes from the control median; the intervention
  * hazard is HR times that.
  *
- * No dropout model yet — inflate N for expected loss to follow-up, or
- * shorten the follow-up input, until a censoring hazard is added.
+ * Dropout is exponential censoring competing with the event: with
+ * dropout hazard λd (from the "dropout by 12 months" input,
+ * λd = −ln(1 − rate)/12), a subject's chance of contributing an event
+ * is the cause-specific fraction of the same integral:
+ *   P(event) = λ/(λ + λd) · P_any(λ + λd)
+ * where P_any is the no-dropout formula evaluated at the combined
+ * hazard. Set dropout to 0 to recover the pure model.
  * Validation cases in survival.test.ts (the classic Schoenfeld event
  * counts: 88 events for HR = 0.5 at 90% power, 1:1, two-sided 0.05).
  */
@@ -29,15 +34,27 @@ export function eventProb(lambda: number, a: number, f: number): number {
   return 1 - Math.exp(-lambda * f) * frac;
 }
 
+/** P(event) when exponential dropout (hazard ld) competes. */
+export function eventProbWithDropout(
+  lambda: number,
+  ld: number,
+  a: number,
+  f: number,
+): number {
+  if (ld <= 0) return eventProb(lambda, a, f);
+  return (lambda / (lambda + ld)) * eventProb(lambda + ld, a, f);
+}
+
 /** Total expected events across both arms. */
 export function expectedEvents(v: ParamValues): number {
   const n1 = v.n1;
   const n2 = v.ratio * v.n1;
   const l1 = Math.LN2 / v.median1;
   const l2 = l1 * v.hr;
+  const ld = -Math.log(1 - (v.dropout12 ?? 0)) / 12;
   return (
-    n1 * eventProb(l1, v.accrual, v.followup) +
-    n2 * eventProb(l2, v.accrual, v.followup)
+    n1 * eventProbWithDropout(l1, ld, v.accrual, v.followup) +
+    n2 * eventProbWithDropout(l2, ld, v.accrual, v.followup)
   );
 }
 
@@ -60,7 +77,7 @@ export const survival: Design = {
   id: "survival",
   name: "Time to event",
   summary:
-    "Two-arm trial with a survival outcome, analysed by log-rank test or Cox model. What drives power is the number of events, so calendar time matters: the accrual and follow-up periods, together with the control arm's median survival, determine how many of your participants will have had an event by the analysis. Dropout is not modelled yet — inflate N accordingly.",
+    "Two-arm trial with a survival outcome, analysed by log-rank test or Cox model. What drives power is the number of events, so calendar time matters: the accrual and follow-up periods, together with the control arm's median survival, determine how many of your participants will have had an event by the analysis. Dropout competes with the event as exponential censoring.",
   params: [
     {
       id: "n1",
@@ -129,6 +146,16 @@ export const survival: Design = {
       format: months,
     },
     {
+      id: "dropout12",
+      label: "Dropout by 12 months",
+      hint: "Fraction lost to follow-up in the first year (exponential)",
+      min: 0,
+      max: 0.5,
+      step: 0.01,
+      default: 0,
+      format: (x) => `${(x * 100).toFixed(0)}%`,
+    },
+    {
       id: "alpha",
       label: "Significance level α",
       hint: "Type I error rate",
@@ -173,7 +200,8 @@ export const survival: Design = {
     return `${n1} + ${n2} = ${n1 + n2} participants · ~${Math.round(E)} expected events`;
   },
   formula:
-    "λ1 = ln2/median1;  λ2 = HR·λ1;  P(event; λ) = 1 − e^(−λf)·(1 − e^(−λa))/(λa);  " +
+    "λ1 = ln2/median1;  λ2 = HR·λ1;  λd = −ln(1 − dropout)/12;  " +
+    "P(event; λ) = λ/(λ+λd)·[1 − e^(−(λ+λd)f)·(1 − e^(−(λ+λd)a))/((λ+λd)a)];  " +
     "E = n1·P(λ1) + n2·P(λ2);  power = Φ(|log HR|·√(E·p·q) − z[1−α/2]) " +
     "with p, q the allocation fractions (Schoenfeld).",
 };

@@ -30,6 +30,7 @@ describe("urlState", () => {
         median1: 18,
         accrual: 30,
         followup: 6,
+        dropout12: 0.1,
         alpha: 0.05,
         tails: 2,
       },

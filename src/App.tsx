@@ -216,11 +216,12 @@ export default function App() {
 
       <footer>
         <p>
-          Seven analytic designs, each validated against published
-          references (R&nbsp;<code>pwr</code>, Cohen, Fleiss, Schoenfeld,
-          Donner &amp; Klar); tolerances are stated in the{" "}
-          <code>*.test.ts</code> file beside each engine. Crossover and
-          stepped-wedge designs arrive with the simulation tier.
+          {designs.length} analytic designs, each validated against
+          published references (R&nbsp;<code>pwr</code>, Cohen, Fleiss,
+          Schoenfeld, Donner &amp; Klar, Blackwelder); tolerances are
+          stated in the <code>*.test.ts</code> file beside each engine.
+          Crossover and stepped-wedge designs arrive with the simulation
+          tier.
         </p>
       </footer>
     </div>

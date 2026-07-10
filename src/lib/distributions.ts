@@ -21,15 +21,24 @@ export function tCdf(t: number, df: number): number {
   return t > 0 ? 1 - p : p;
 }
 
+// Quantiles are pure, so memoize: the sensitivity map asks for the
+// same (p, df) hundreds of times per redraw.
+const tqCache = new Map<string, number>();
+
 /** Central t quantile, by bisection on tCdf. */
 export function tQuantile(p: number, df: number): number {
   if (p <= 0 || p >= 1) throw new Error(`tQuantile: p=${p} out of (0,1)`);
   if (p === 0.5) return 0;
   if (p < 0.5) return -tQuantile(1 - p, df);
+  const key = `${p}:${df}`;
+  const hit = tqCache.get(key);
+  if (hit !== undefined) return hit;
   let hi = 2;
   while (tCdf(hi, df) < p && hi < 1e12) hi *= 2;
   const root = bisect((t) => tCdf(t, df) - p, 0, hi, 1e-12);
   if (root === null) throw new Error("tQuantile: bracketing failed");
+  if (tqCache.size > 4000) tqCache.clear();
+  tqCache.set(key, root);
   return root;
 }
 
@@ -151,13 +160,20 @@ export function fCdf(x: number, df1: number, df2: number): number {
   return incBeta(df1 / 2, df2 / 2, y);
 }
 
+const fqCache = new Map<string, number>();
+
 /** Central F quantile, by bisection on fCdf. */
 export function fQuantile(p: number, df1: number, df2: number): number {
   if (p <= 0 || p >= 1) throw new Error(`fQuantile: p=${p} out of (0,1)`);
+  const key = `${p}:${df1}:${df2}`;
+  const hit = fqCache.get(key);
+  if (hit !== undefined) return hit;
   let hi = 2;
   while (fCdf(hi, df1, df2) < p && hi < 1e12) hi *= 2;
   const root = bisect((x) => fCdf(x, df1, df2) - p, 0, hi, 1e-12);
   if (root === null) throw new Error("fQuantile: bracketing failed");
+  if (fqCache.size > 4000) fqCache.clear();
+  fqCache.set(key, root);
   return root;
 }
 

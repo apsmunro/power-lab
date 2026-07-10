@@ -5,6 +5,7 @@ import { decodeState, encodeState } from "./lib/urlState";
 import { designs } from "./designs";
 import { ParamControl } from "./components/ParamControl";
 import { PowerCurve } from "./components/PowerCurve";
+import { SensitivityMap } from "./components/SensitivityMap";
 import { AuditPanel } from "./components/AuditPanel";
 
 type SolveTarget = "power" | string;
@@ -30,6 +31,7 @@ export default function App() {
   });
   const [targetPower, setTargetPower] = useState(fromUrl?.targetPower ?? 0.8);
   const [copied, setCopied] = useState(false);
+  const [mapOpen, setMapOpen] = useState(false);
 
   const design = designs.find((d) => d.id === designId)!;
   const values = valuesByDesign[designId];
@@ -211,6 +213,31 @@ export default function App() {
           />
         </main>
       </div>
+
+      <details
+        className="sensmap"
+        onToggle={(e) => setMapOpen((e.target as HTMLDetailsElement).open)}
+      >
+        <summary>Sensitivity map</summary>
+        {mapOpen && (
+          <SensitivityMap
+            design={design}
+            values={
+              result.kind === "solved" ? result.valuesAtSolution : values
+            }
+            target={solveFor !== "power" ? targetPower : 0.8}
+            onAdopt={(updates) => {
+              const usable = Object.fromEntries(
+                Object.entries(updates).filter(([k]) => k !== solveFor),
+              );
+              setValuesByDesign((all) => ({
+                ...all,
+                [designId]: { ...all[designId], ...usable },
+              }));
+            }}
+          />
+        )}
+      </details>
 
       <AuditPanel design={design} />
 

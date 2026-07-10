@@ -181,6 +181,7 @@ export const survival: Design = {
   solvables: ["n1", "hr"],
   sampleParam: "n1",
   effectParam: "hr",
+  sensitivityParam: "dropout12",
   power: survivalPower,
   effectVariants(v) {
     // Scale on the log-HR axis, where the effect lives.

@@ -122,6 +122,7 @@ export const clusterContinuous: Design = {
   solvables: ["K", "m", "d"],
   sampleParam: "K",
   effectParam: "d",
+  sensitivityParam: "icc",
   power: clusterContinuousPower,
   describeN(v) {
     const K = Math.ceil(v.K);

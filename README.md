@@ -73,10 +73,13 @@ in the UI.
    approximation; exponential dropout for time-to-event. Still to
    come: cluster designs with binary outcomes and unequal cluster
    sizes.
-5. **(partly done)** Shareable parameter URLs shipped: the address bar
-   always encodes the full calculation, with a copy-link button;
-   decoding is defensive (unknown designs/params ignored, values
-   clamped). Remaining: PDF report export, sensitivity heatmaps.
+5. **(mostly done)** Shareable parameter URLs: the address bar always
+   encodes the full calculation, with a copy-link button; decoding is
+   defensive (unknown designs/params ignored, values clamped).
+   Sensitivity map: power as banded color over any two parameters
+   (designs nominate their fragility axis — ICC, dropout), white
+   contour at the target, hover to read, click to adopt a point.
+   Remaining: PDF report export.
 
 ## Commands
 

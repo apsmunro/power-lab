@@ -325,6 +325,55 @@ figcaption {
   margin-top: 4px;
 }
 
+/* Sensitivity map */
+
+.sensmap {
+  margin-top: 24px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+}
+
+.sensmap > summary {
+  padding: 14px 20px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.sensmap-body {
+  padding: 0 20px 16px;
+}
+
+.sensmap-axes {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 12px;
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  flex-wrap: wrap;
+}
+
+.sensmap-axes select {
+  font: inherit;
+  font-size: 13.5px;
+  padding: 3px 6px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--card);
+  color: var(--ink);
+}
+
+.sensmap canvas {
+  cursor: crosshair;
+}
+
+.sensmap-readout {
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  margin: 8px 0 0;
+  font-variant-numeric: tabular-nums;
+}
+
 /* Audit panel */
 
 .audit {

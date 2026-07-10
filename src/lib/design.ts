@@ -69,6 +69,12 @@ export interface Design {
   /** Param id treated as "the effect" for curve variants. */
   effectParam: string;
   /**
+   * Param id that most threatens the design's assumptions (ICC,
+   * dropout). Used as the default y axis of the sensitivity map;
+   * falls back to effectParam.
+   */
+  sensitivityParam?: string;
+  /**
    * Nearby scenarios drawn as faint companion curves. Defaults to the
    * effect parameter scaled by 0.75 / 1 / 1.25; designs where the
    * effect is not a simple scale (e.g. two proportions) override this.

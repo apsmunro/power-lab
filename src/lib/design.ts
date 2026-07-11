@@ -66,6 +66,8 @@ export interface Design {
   describeN(values: ParamValues): string;
   /** Plain-text statement of the formula, for the audit panel. */
   formula: string;
+  /** Citable source for the method, for reports and the audit panel. */
+  citation?: string;
   /** Param id used as the x axis of the power curve (a sample size). */
   sampleParam: string;
   /** Param id treated as "the effect" for curve variants. */

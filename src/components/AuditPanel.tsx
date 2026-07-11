@@ -62,6 +62,12 @@ export function AuditPanel({ design }: Props) {
       <div className="audit-body">
         <p className="audit-formula">
           <strong>Formula.</strong> {design.formula}
+          {design.citation && (
+            <>
+              <br />
+              <strong>Source.</strong> {design.citation}
+            </>
+          )}
         </p>
         <p>
           Below is the exact source code that computed the results above,

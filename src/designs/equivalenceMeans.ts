@@ -104,4 +104,6 @@ export const equivalenceMeans: Design = {
     "Reject both H0a: Δ ≤ −δ and H0b: Δ ≥ +δ at level α;  df = n1 + n2 − 2;  " +
     "k = √(n1·n2/(n1+n2));  power = P(T_lower > t[1−α, df] AND T_upper < −t[1−α, df]) " +
     "computed exactly as a joint noncentral t probability with shifts (Δ ± δ)·k.",
+  citation:
+    "Schuirmann DJ (1987), A comparison of the two one-sided tests procedure, J Pharmacokinet Biopharm 15:657–680.",
 };

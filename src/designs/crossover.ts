@@ -117,6 +117,8 @@ export const crossover: Design = {
     "Analysis: two-sample t-test on within-subject period differences between sequences. " +
     "df = 2n − 2;  ncp = d·√n/√(1 − ρ);  " +
     "power = P(T > t[1−α/2, df]) + P(T < −t[1−α/2, df]) with T ~ noncentral t(df, ncp).",
+  citation:
+    "Senn S (2002), Cross-over Trials in Clinical Research, 2nd ed.",
   simulate(v: ParamValues, rng: Rng): boolean {
     const n = Math.round(v.n);
     const sw = Math.sqrt(1 - v.rho); // within-subject SD (total SD = 1)

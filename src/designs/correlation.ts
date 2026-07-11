@@ -102,4 +102,6 @@ export const correlation: Design = {
   formula:
     "r_c = critical correlation from t[1−α/2, n−2];  z(r) = atanh(r) + r/(2(n−1));  " +
     "power = Φ((z(r) − atanh(r_c))·√(n−3)) + Φ((−atanh(r_c) − z(r))·√(n−3)).",
+  citation:
+    "Cohen J (1988), Statistical Power Analysis for the Behavioral Sciences, 2nd ed., ch. 3. Matches R pwr::pwr.r.test.",
 };

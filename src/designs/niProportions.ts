@@ -118,4 +118,6 @@ export const niProportions: Design = {
   formula:
     "H0: p2 − p1 ≤ −δ (one-sided);  SE = √(p1(1−p1)/n1 + p2(1−p2)/n2);  " +
     "power = Φ((p2 − p1 + δ)/SE − z[1−α]).",
+  citation:
+    "Blackwelder WC (1982), 'Proving the null hypothesis' in clinical trials, Controlled Clinical Trials 3:345–353.",
 };

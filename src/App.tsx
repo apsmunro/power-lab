@@ -2,7 +2,9 @@ import { useEffect, useMemo, useState } from "react";
 import type { Design, ParamValues } from "./lib/design";
 import { solveForParam } from "./lib/solve";
 import { decodeState, encodeState } from "./lib/urlState";
+import { buildReport } from "./lib/report";
 import { designs } from "./designs";
+import { Report } from "./components/Report";
 import { ParamControl } from "./components/ParamControl";
 import { PowerCurve } from "./components/PowerCurve";
 import { SensitivityMap } from "./components/SensitivityMap";
@@ -31,7 +33,7 @@ export default function App() {
     return byDesign;
   });
   const [targetPower, setTargetPower] = useState(fromUrl?.targetPower ?? 0.8);
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState<"link" | "methods" | null>(null);
   const [mapOpen, setMapOpen] = useState(false);
 
   const design = designs.find((d) => d.id === designId)!;
@@ -43,10 +45,14 @@ export default function App() {
     window.history.replaceState(null, "", "#" + hash);
   }, [designId, solveFor, targetPower, values]);
 
+  const flashCopied = (what: "link" | "methods") => {
+    setCopied(what);
+    window.setTimeout(() => setCopied(null), 1600);
+  };
+
   const copyLink = async () => {
     await navigator.clipboard.writeText(window.location.href);
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1600);
+    flashCopied("link");
   };
 
   const setValue = (id: string, x: number) =>
@@ -89,6 +95,27 @@ export default function App() {
     })),
   ];
 
+  const displayValues =
+    result.kind === "solved" ? result.valuesAtSolution : values;
+
+  const report =
+    result.kind === "fail"
+      ? null
+      : buildReport({
+          design,
+          values: displayValues,
+          solveFor,
+          targetPower,
+          power: design.power(displayValues),
+          url: window.location.href,
+        });
+
+  const copyMethods = async () => {
+    if (!report) return;
+    await navigator.clipboard.writeText(report.methods);
+    flashCopied("methods");
+  };
+
   return (
     <div className="app">
       <header>
@@ -99,7 +126,7 @@ export default function App() {
         </p>
       </header>
 
-      <div className="design-picker segmented wrap">
+      <div className="design-picker">
         {designs.map((d) => (
           <button
             key={d.id}
@@ -129,9 +156,25 @@ export default function App() {
             </button>
           ))}
         </div>
-        <button className="copy-link" onClick={copyLink}>
-          {copied ? "Link copied" : "Copy link to this calculation"}
-        </button>
+        <div className="toolbar">
+          <button className="copy-link" onClick={copyLink}>
+            {copied === "link" ? "Link copied" : "Copy link"}
+          </button>
+          <button
+            className="copy-link"
+            onClick={copyMethods}
+            disabled={!report}
+          >
+            {copied === "methods" ? "Methods copied" : "Copy methods text"}
+          </button>
+          <button
+            className="copy-link"
+            onClick={() => window.print()}
+            disabled={!report}
+          >
+            Print report
+          </button>
+        </div>
       </div>
 
       <div className="layout">
@@ -223,9 +266,7 @@ export default function App() {
         {mapOpen && (
           <SensitivityMap
             design={design}
-            values={
-              result.kind === "solved" ? result.valuesAtSolution : values
-            }
+            values={displayValues}
             target={solveFor !== "power" ? targetPower : 0.8}
             onAdopt={(updates) => {
               const usable = Object.fromEntries(
@@ -243,16 +284,15 @@ export default function App() {
       {design.simulate && (
         <details className="simpanel">
           <summary>Verify by simulation</summary>
-          <SimulationPanel
-            design={design}
-            values={
-              result.kind === "solved" ? result.valuesAtSolution : values
-            }
-          />
+          <SimulationPanel design={design} values={displayValues} />
         </details>
       )}
 
       <AuditPanel design={design} />
+
+      {report && (
+        <Report model={report} design={design} values={displayValues} />
+      )}
 
       <footer>
         <p>

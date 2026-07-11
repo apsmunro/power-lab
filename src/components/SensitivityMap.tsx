@@ -130,7 +130,7 @@ export function SensitivityMap({ design, values, target, onAdopt }: Props) {
 
     // Axis ticks and labels.
     ctx.fillStyle = "#6b7078";
-    ctx.font = "11px system-ui, sans-serif";
+    ctx.font = '10.5px "IBM Plex Mono", monospace';
     ctx.textAlign = "center";
     for (let t = 0; t <= 4; t++) {
       const xv = xSpec.min + ((xSpec.max - xSpec.min) * t) / 4;

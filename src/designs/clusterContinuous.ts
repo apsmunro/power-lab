@@ -133,4 +133,6 @@ export const clusterContinuous: Design = {
   formula:
     "DEFF = 1 + (m − 1)·ICC;  df = 2(K − 1);  ncp = d·√(K·m/(2·DEFF));  " +
     "power = P(T > t[1−α/2, df]) + P(T < −t[1−α/2, df]) with T ~ noncentral t(df, ncp).",
+  citation:
+    "Donner A, Klar N (2000), Design and Analysis of Cluster Randomization Trials in Health Research.",
 };

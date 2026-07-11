@@ -152,4 +152,6 @@ export const twoProportions: Design = {
     "Δ = p2 − p1 (continuity-corrected by −(1/n1+1/n2)/2 if enabled);  " +
     "SE0 = √(p̄(1−p̄)(1/n1+1/n2)) with p̄ the pooled rate;  SE1 = √(p1(1−p1)/n1 + p2(1−p2)/n2);  " +
     "power = Φ((|Δ| − z[1−α/2]·SE0)/SE1) + Φ((−|Δ| − z[1−α/2]·SE0)/SE1).",
+  citation:
+    "Fleiss JL, Levin B, Paik MC (2003), Statistical Methods for Rates and Proportions, 3rd ed., ch. 4.",
 };

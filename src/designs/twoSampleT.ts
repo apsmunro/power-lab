@@ -116,6 +116,8 @@ export const twoSampleT: Design = {
     "df = n1 + n2 − 2;  ncp = d·√(n1·n2/(n1+n2));  " +
     "power = P(T > t[1−α/2, df]) + P(T < −t[1−α/2, df]) with T ~ noncentral t(df, ncp). " +
     "One-sided tests use t[1−α, df] and the first term only.",
+  citation:
+    "Cohen J (1988), Statistical Power Analysis for the Behavioral Sciences, 2nd ed. Matches R pwr::pwr.t.test / pwr.t2n.test.",
   simulate(v: ParamValues, rng: Rng): boolean {
     const n1 = Math.round(v.n1);
     const n2 = Math.round(v.ratio * v.n1);

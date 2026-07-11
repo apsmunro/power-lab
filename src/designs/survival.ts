@@ -205,4 +205,6 @@ export const survival: Design = {
     "P(event; λ) = λ/(λ+λd)·[1 − e^(−(λ+λd)f)·(1 − e^(−(λ+λd)a))/((λ+λd)a)];  " +
     "E = n1·P(λ1) + n2·P(λ2);  power = Φ(|log HR|·√(E·p·q) − z[1−α/2]) " +
     "with p, q the allocation fractions (Schoenfeld).",
+  citation:
+    "Schoenfeld DA (1983), Sample-size formula for the proportional-hazards regression model, Biometrics 39:499–503.",
 };

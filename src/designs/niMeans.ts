@@ -102,4 +102,6 @@ export const niMeans: Design = {
   formula:
     "H0: Δ ≤ −δ (one-sided);  df = n1 + n2 − 2;  ncp = (Δ + δ)·√(n1·n2/(n1+n2));  " +
     "power = P(T > t[1−α, df]) with T ~ noncentral t(df, ncp).",
+  citation:
+    "Julious SA (2004), Sample sizes for clinical trials with normal data, Statistics in Medicine 23:1921–1986.",
 };

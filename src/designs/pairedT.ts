@@ -98,4 +98,6 @@ export const pairedT: Design = {
     "df = n − 1;  ncp = dz·√n;  " +
     "power = P(T > t[1−α/2, df]) + P(T < −t[1−α/2, df]) with T ~ noncentral t(df, ncp). " +
     "One-sided tests use t[1−α, df] and the first term only.",
+  citation:
+    "Cohen J (1988), Statistical Power Analysis for the Behavioral Sciences, 2nd ed. Matches R pwr::pwr.t.test(type = \"paired\").",
 };

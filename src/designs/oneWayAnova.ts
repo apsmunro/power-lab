@@ -93,4 +93,6 @@ export const oneWayAnova: Design = {
   formula:
     "df1 = k − 1;  df2 = k(n − 1);  λ = k·n·f²;  " +
     "power = P(F > F[1−α, df1, df2]) with F ~ noncentral F(df1, df2, λ).",
+  citation:
+    "Cohen J (1988), Statistical Power Analysis for the Behavioral Sciences, 2nd ed., ch. 8. Matches R pwr::pwr.anova.test.",
 };

@@ -243,6 +243,8 @@ export const steppedWedge: Design = {
     "U = ΣX, W = Σ_t(Σ_i X_it)², V = Σ_i(Σ_t X_it)²;  " +
     "Var(θ̂) = I·w·(w + T·τ²) / [(I·U − W)·w + (U² + I·T·U − T·W − I·V)·τ²]  " +
     "(Hussey & Hughes 2007);  power = Φ(d/√Var − z[1−α/2]) + Φ(−d/√Var − z[1−α/2]).",
+  citation:
+    "Hussey MA, Hughes JP (2007), Design and analysis of stepped wedge cluster randomized trials, Contemporary Clinical Trials 28:182–191.",
   simulate(v: ParamValues, rng: Rng): boolean {
     const pieces = glsPieces(v);
     const { T, p, g, pats, w, cJ, A } = pieces;

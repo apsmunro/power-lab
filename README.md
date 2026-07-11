@@ -66,8 +66,9 @@ in the UI.
    end, with power curve and audit panel.
 2. **(done)** Tier 1 designs: paired t, two proportions (with
    continuity correction), correlation, one-way ANOVA; design picker
-   UI. Still to come in this tier: regression R²-increment, one-sample
-   variants, multi-arm allocation.
+   UI. Regression R²-increment (Cohen's f², noncentral F, matches
+   pwr::pwr.f2.test) landed later. Still to come in this tier:
+   one-sample variants, multi-arm allocation.
 2b. **(done)** Time-to-event (Schoenfeld events → N through exponential
    survival with uniform accrual and follow-up; no dropout model yet)
    and cluster randomized continuous (design effect, cluster-level df,
@@ -83,9 +84,10 @@ in the UI.
    means (shifted-null noncentral t, anchored by exact agreement with
    the one-sided t engine at Δ = 0); equivalence (TOST) via an exact
    joint noncentral t probability rather than the usual sum-minus-one
-   approximation; exponential dropout for time-to-event. Still to
-   come: cluster designs with binary outcomes and unequal cluster
-   sizes.
+   approximation; exponential dropout for time-to-event. Equivalence
+   (TOST) for rates and cluster randomized with binary outcomes
+   (design effect on the two-proportions engine, cluster-level df)
+   landed later. Still to come: unequal cluster sizes.
 5. **(mostly done)** Shareable parameter URLs: the address bar always
    encodes the full calculation, with a copy-link button; decoding is
    defensive (unknown designs/params ignored, values clamped).

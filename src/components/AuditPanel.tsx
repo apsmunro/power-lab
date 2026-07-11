@@ -12,11 +12,14 @@ import twoProportionsSrc from "../designs/twoProportions.ts?raw";
 import niProportionsSrc from "../designs/niProportions.ts?raw";
 import niMeansSrc from "../designs/niMeans.ts?raw";
 import equivalenceMeansSrc from "../designs/equivalenceMeans.ts?raw";
+import equivalenceProportionsSrc from "../designs/equivalenceProportions.ts?raw";
 import survivalSrc from "../designs/survival.ts?raw";
 import clusterContinuousSrc from "../designs/clusterContinuous.ts?raw";
+import clusterBinarySrc from "../designs/clusterBinary.ts?raw";
 import crossoverSrc from "../designs/crossover.ts?raw";
 import steppedWedgeSrc from "../designs/steppedWedge.ts?raw";
 import correlationSrc from "../designs/correlation.ts?raw";
+import regressionSrc from "../designs/regression.ts?raw";
 import oneWayAnovaSrc from "../designs/oneWayAnova.ts?raw";
 import distributionsSrc from "../lib/distributions.ts?raw";
 import specialSrc from "../lib/special.ts?raw";
@@ -32,14 +35,20 @@ const designSources: Record<string, { file: string; src: string }> = {
     file: "equivalenceMeans.ts",
     src: equivalenceMeansSrc,
   },
+  "equivalence-proportions": {
+    file: "equivalenceProportions.ts",
+    src: equivalenceProportionsSrc,
+  },
   survival: { file: "survival.ts", src: survivalSrc },
   "cluster-continuous": {
     file: "clusterContinuous.ts",
     src: clusterContinuousSrc,
   },
+  "cluster-binary": { file: "clusterBinary.ts", src: clusterBinarySrc },
   crossover: { file: "crossover.ts", src: crossoverSrc },
   "stepped-wedge": { file: "steppedWedge.ts", src: steppedWedgeSrc },
   correlation: { file: "correlation.ts", src: correlationSrc },
+  regression: { file: "regression.ts", src: regressionSrc },
   "one-way-anova": { file: "oneWayAnova.ts", src: oneWayAnovaSrc },
 };
 

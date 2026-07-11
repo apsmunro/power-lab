@@ -107,7 +107,13 @@ export default function App() {
           solveFor,
           targetPower,
           power: design.power(displayValues),
-          url: window.location.href,
+          // Built from state, not location.href: the hash effect runs
+          // after render, so the address bar lags one interaction.
+          url:
+            window.location.origin +
+            window.location.pathname +
+            "#" +
+            encodeState({ designId, solveFor, targetPower, values }),
         });
 
   const copyMethods = async () => {

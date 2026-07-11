@@ -92,7 +92,12 @@ in the UI.
    Sensitivity map: power as banded color over any two parameters
    (designs nominate their fragility axis — ICC, dropout), white
    contour at the target, hover to read, click to adopt a point.
-   Remaining: PDF report export.
+   Report export: "Print report" swaps the app for a one-page print
+   view (parameters, result, power curve, protocol-ready methods
+   paragraph, formula, citation, reproducing URL) — print to PDF from
+   the browser dialog; "Copy methods text" puts the paragraph on the
+   clipboard. Every design carries a citable source, shown in the
+   audit panel and the report.
 
 ## Commands
 

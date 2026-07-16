@@ -115,8 +115,8 @@ in the UI.
    log-odds scale, the null a logistic-regression CI check actually
    tests; hand-derivable anchors in the test files) rather than
    conversions, because an OR margin is a different hypothesis than
-   a rate-difference margin. The design picker groups by outcome
-   family (`designFamilies` in designs/index.ts).
+   a rate-difference margin. The design picker is a dropdown grouped
+   by outcome family (`designFamilies` in designs/index.ts).
 
 ## Commands
 

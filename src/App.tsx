@@ -133,23 +133,25 @@ export default function App() {
       </header>
 
       <div className="design-picker">
-        {designFamilies.map((fam) => (
-          <div key={fam.label} className="picker-family">
-            <div className="picker-family-label">{fam.label}</div>
-            <div className="picker-family-buttons">
+        <label className="picker-label" htmlFor="design-select">
+          Design
+        </label>
+        <select
+          id="design-select"
+          value={designId}
+          onChange={(e) => pickDesign(e.target.value)}
+        >
+          {designFamilies.map((fam) => (
+            <optgroup key={fam.label} label={fam.label}>
               {fam.designs.map((d) => (
-                <button
-                  key={d.id}
-                  className={d.id === designId ? "active" : ""}
-                  onClick={() => pickDesign(d.id)}
-                >
+                <option key={d.id} value={d.id}>
                   {d.name}
-                  {d.aka && <span className="picker-aka">{d.aka}</span>}
-                </button>
+                  {d.aka ? `   ·   ${d.aka}` : ""}
+                </option>
               ))}
-            </div>
-          </div>
-        ))}
+            </optgroup>
+          ))}
+        </select>
       </div>
 
       <div className="design-title">

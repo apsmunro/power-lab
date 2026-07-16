@@ -71,81 +71,45 @@ header h1 {
 
 .design-picker {
   display: flex;
-  flex-direction: column;
+  align-items: center;
   gap: 12px;
   margin-top: 28px;
 }
 
-.picker-family {
-  display: flex;
-  align-items: baseline;
-  gap: 14px;
-}
-
-.picker-family-label {
-  flex: 0 0 92px;
-  font-size: 11px;
+.picker-label {
+  font-size: 11.5px;
   text-transform: uppercase;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.1em;
   font-weight: 600;
   color: var(--ink-soft);
-  padding-top: 9px;
 }
 
-.picker-family-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-}
-
-@media (max-width: 640px) {
-  .picker-family {
-    flex-direction: column;
-    gap: 6px;
-  }
-
-  .picker-family-label {
-    flex: none;
-    padding-top: 0;
-  }
-}
-
-.design-picker button {
+.design-picker select {
   border: 1px solid var(--line);
   background: var(--card);
   border-radius: 3px;
-  padding: 7px 13px;
+  padding: 8px 34px 8px 13px;
   font: inherit;
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--ink);
   cursor: pointer;
+  max-width: 100%;
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--ink-soft) 50%),
+    linear-gradient(135deg, var(--ink-soft) 50%, transparent 50%);
+  background-position:
+    right 18px top 50%,
+    right 13px top 50%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
 }
 
-.design-picker button:hover {
+.design-picker select:hover {
   border-color: var(--accent);
-  color: var(--accent);
 }
 
-.design-picker button.active {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
-}
-
-.picker-aka {
-  display: block;
-  font-size: 10.5px;
-  font-weight: 500;
-  color: var(--ink-soft);
-  margin-top: 1px;
-}
-
-.design-picker button.active .picker-aka {
-  color: rgba(255, 255, 255, 0.75);
-}
-
-.design-picker button:focus-visible,
+.design-picker select:focus-visible,
 .copy-link:focus-visible,
 .segmented button:focus-visible {
   outline: 2px solid var(--accent);

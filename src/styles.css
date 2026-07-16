@@ -71,9 +71,43 @@ header h1 {
 
 .design-picker {
   display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.picker-family {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.picker-family-label {
+  flex: 0 0 92px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  font-weight: 600;
+  color: var(--ink-soft);
+  padding-top: 9px;
+}
+
+.picker-family-buttons {
+  display: flex;
   flex-wrap: wrap;
   gap: 7px;
-  margin-top: 28px;
+}
+
+@media (max-width: 640px) {
+  .picker-family {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .picker-family-label {
+    flex: none;
+    padding-top: 0;
+  }
 }
 
 .design-picker button {

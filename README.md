@@ -108,6 +108,15 @@ in the UI.
    in outcome units). Designs may declare an equivalent regression
    analysis (`aka`), shown in the picker and title, plus a
    `methodsNote` sentence in the report's methods paragraph.
+   Extended later with raw-units NI/equivalence for means (margin,
+   true difference, and SD in outcome units, delegating to the
+   standardized engines) and odds-ratio margins for NI/equivalence
+   on rates — the latter are genuinely new engines (Wald test on the
+   log-odds scale, the null a logistic-regression CI check actually
+   tests; hand-derivable anchors in the test files) rather than
+   conversions, because an OR margin is a different hypothesis than
+   a rate-difference margin. The design picker groups by outcome
+   family (`designFamilies` in designs/index.ts).
 
 ## Commands
 

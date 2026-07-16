@@ -3,7 +3,7 @@ import type { Design, ParamValues } from "./lib/design";
 import { solveForParam } from "./lib/solve";
 import { decodeState, encodeState } from "./lib/urlState";
 import { buildReport } from "./lib/report";
-import { designs } from "./designs";
+import { designs, designFamilies } from "./designs";
 import { Report } from "./components/Report";
 import { ParamControl } from "./components/ParamControl";
 import { PowerCurve } from "./components/PowerCurve";
@@ -133,15 +133,22 @@ export default function App() {
       </header>
 
       <div className="design-picker">
-        {designs.map((d) => (
-          <button
-            key={d.id}
-            className={d.id === designId ? "active" : ""}
-            onClick={() => pickDesign(d.id)}
-          >
-            {d.name}
-            {d.aka && <span className="picker-aka">{d.aka}</span>}
-          </button>
+        {designFamilies.map((fam) => (
+          <div key={fam.label} className="picker-family">
+            <div className="picker-family-label">{fam.label}</div>
+            <div className="picker-family-buttons">
+              {fam.designs.map((d) => (
+                <button
+                  key={d.id}
+                  className={d.id === designId ? "active" : ""}
+                  onClick={() => pickDesign(d.id)}
+                >
+                  {d.name}
+                  {d.aka && <span className="picker-aka">{d.aka}</span>}
+                </button>
+              ))}
+            </div>
+          </div>
         ))}
       </div>
 

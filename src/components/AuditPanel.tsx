@@ -12,9 +12,13 @@ import pairedTSrc from "../designs/pairedT.ts?raw";
 import twoProportionsSrc from "../designs/twoProportions.ts?raw";
 import twoProportionsORSrc from "../designs/twoProportionsOR.ts?raw";
 import niProportionsSrc from "../designs/niProportions.ts?raw";
+import niProportionsORSrc from "../designs/niProportionsOR.ts?raw";
 import niMeansSrc from "../designs/niMeans.ts?raw";
+import niMeansRawSrc from "../designs/niMeansRaw.ts?raw";
 import equivalenceMeansSrc from "../designs/equivalenceMeans.ts?raw";
+import equivalenceMeansRawSrc from "../designs/equivalenceMeansRaw.ts?raw";
 import equivalenceProportionsSrc from "../designs/equivalenceProportions.ts?raw";
+import equivalenceProportionsORSrc from "../designs/equivalenceProportionsOR.ts?raw";
 import survivalSrc from "../designs/survival.ts?raw";
 import clusterContinuousSrc from "../designs/clusterContinuous.ts?raw";
 import clusterBinarySrc from "../designs/clusterBinary.ts?raw";
@@ -37,14 +41,27 @@ const designSources: Record<string, { file: string; src: string }> = {
     src: twoProportionsORSrc,
   },
   "ni-proportions": { file: "niProportions.ts", src: niProportionsSrc },
+  "ni-proportions-or": {
+    file: "niProportionsOR.ts",
+    src: niProportionsORSrc,
+  },
   "ni-means": { file: "niMeans.ts", src: niMeansSrc },
+  "ni-means-raw": { file: "niMeansRaw.ts", src: niMeansRawSrc },
   "equivalence-means": {
     file: "equivalenceMeans.ts",
     src: equivalenceMeansSrc,
   },
+  "equivalence-means-raw": {
+    file: "equivalenceMeansRaw.ts",
+    src: equivalenceMeansRawSrc,
+  },
   "equivalence-proportions": {
     file: "equivalenceProportions.ts",
     src: equivalenceProportionsSrc,
+  },
+  "equivalence-proportions-or": {
+    file: "equivalenceProportionsOR.ts",
+    src: equivalenceProportionsORSrc,
   },
   survival: { file: "survival.ts", src: survivalSrc },
   "cluster-continuous": {

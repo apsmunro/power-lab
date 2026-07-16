@@ -7,8 +7,10 @@
 
 import type { Design } from "../lib/design";
 import twoSampleTSrc from "../designs/twoSampleT.ts?raw";
+import twoSampleTRawSrc from "../designs/twoSampleTRaw.ts?raw";
 import pairedTSrc from "../designs/pairedT.ts?raw";
 import twoProportionsSrc from "../designs/twoProportions.ts?raw";
+import twoProportionsORSrc from "../designs/twoProportionsOR.ts?raw";
 import niProportionsSrc from "../designs/niProportions.ts?raw";
 import niMeansSrc from "../designs/niMeans.ts?raw";
 import equivalenceMeansSrc from "../designs/equivalenceMeans.ts?raw";
@@ -27,8 +29,13 @@ import solveSrc from "../lib/solve.ts?raw";
 
 const designSources: Record<string, { file: string; src: string }> = {
   "two-sample-t": { file: "twoSampleT.ts", src: twoSampleTSrc },
+  "two-sample-t-raw": { file: "twoSampleTRaw.ts", src: twoSampleTRawSrc },
   "paired-t": { file: "pairedT.ts", src: pairedTSrc },
   "two-proportions": { file: "twoProportions.ts", src: twoProportionsSrc },
+  "two-proportions-or": {
+    file: "twoProportionsOR.ts",
+    src: twoProportionsORSrc,
+  },
   "ni-proportions": { file: "niProportions.ts", src: niProportionsSrc },
   "ni-means": { file: "niMeans.ts", src: niMeansSrc },
   "equivalence-means": {

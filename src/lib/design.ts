@@ -50,8 +50,19 @@ export interface EffectVariant {
 export interface Design {
   id: string;
   name: string;
+  /**
+   * Short equivalent-analysis tag shown in the design picker and next
+   * to the title ("≈ logistic regression"), for users who think in
+   * regression models rather than named tests.
+   */
+  aka?: string;
   /** One-paragraph description of what the design assumes. */
   summary: string;
+  /**
+   * Extra sentence appended to the report's methods paragraph, e.g.
+   * stating the equivalent regression analysis in protocol language.
+   */
+  methodsNote?: string;
   params: ParamSpec[];
   /** Parameter ids that the UI may solve for (power is always solvable). */
   solvables: string[];

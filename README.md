@@ -100,6 +100,14 @@ in the UI.
    the browser dialog; "Copy methods text" puts the paragraph on the
    clipboard. Every design carries a citable source, shown in the
    audit panel and the report.
+6. **(done)** Parameterization variants that ride on validated
+   engines: two proportions by odds ratio + baseline rate (OR → p₂
+   conversion, log-scale curve band, detectable OR solved above 1;
+   Hsieh 1998 for the logistic-regression framing) and two-sample t
+   by raw mean difference + SD (d = Δ/σ; detectable effect answers
+   in outcome units). Designs may declare an equivalent regression
+   analysis (`aka`), shown in the picker and title, plus a
+   `methodsNote` sentence in the report's methods paragraph.
 
 ## Commands
 

@@ -1,7 +1,9 @@
 import type { Design } from "../lib/design";
 import { twoSampleT } from "./twoSampleT";
+import { twoSampleTRaw } from "./twoSampleTRaw";
 import { pairedT } from "./pairedT";
 import { twoProportions } from "./twoProportions";
+import { twoProportionsOR } from "./twoProportionsOR";
 import { niProportions } from "./niProportions";
 import { niMeans } from "./niMeans";
 import { equivalenceMeans } from "./equivalenceMeans";
@@ -17,8 +19,10 @@ import { oneWayAnova } from "./oneWayAnova";
 
 export const designs: Design[] = [
   twoSampleT,
+  twoSampleTRaw,
   pairedT,
   twoProportions,
+  twoProportionsOR,
   niProportions,
   niMeans,
   equivalenceMeans,

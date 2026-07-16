@@ -46,6 +46,9 @@ const pct = (x: number) => `${(x * 100).toFixed(0)}%`;
 export const twoProportions: Design = {
   id: "two-proportions",
   name: "Two proportions",
+  aka: "≈ logistic regression",
+  methodsNote:
+    "This is asymptotically the same test as the Wald test of a binary exposure in a logistic regression model (Hsieh et al. 1998).",
   summary:
     "Compare event rates between two independent groups — the workhorse for binary trial outcomes. You specify the two rates directly, as in a protocol: the control rate and the rate you expect (or hope) to see under the intervention.",
   params: [

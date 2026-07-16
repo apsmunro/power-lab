@@ -140,12 +140,16 @@ export default function App() {
             onClick={() => pickDesign(d.id)}
           >
             {d.name}
+            {d.aka && <span className="picker-aka">{d.aka}</span>}
           </button>
         ))}
       </div>
 
       <div className="design-title">
-        <h2>{design.name}</h2>
+        <h2>
+          {design.name}
+          {design.aka && <span className="title-aka">{design.aka}</span>}
+        </h2>
         <p>{design.summary}</p>
       </div>
 

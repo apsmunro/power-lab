@@ -77,6 +77,7 @@ export function buildReport(input: ReportInput): ReportModel {
       `${lowerFirst(solvedSpec.label)} for ${(targetPower * 100).toFixed(0)}% power. ` +
       `Assuming ${assumptions}, the requirement is ${design.describeN(values)}, ` +
       `giving ${pct(power)} power. ` +
+      (design.methodsNote ? `${design.methodsNote} ` : "") +
       (design.citation ? `Method: ${design.citation} ` : "") +
       `Calculated with Power Lab; exact settings: ${url}`;
   } else {
@@ -86,6 +87,7 @@ export function buildReport(input: ReportInput): ReportModel {
     methods =
       `Power was calculated for a ${lowerFirst(design.name)}. ` +
       `Assuming ${assumptions}, ${design.describeN(values)} provides ${pct(power)} power. ` +
+      (design.methodsNote ? `${design.methodsNote} ` : "") +
       (design.citation ? `Method: ${design.citation} ` : "") +
       `Calculated with Power Lab; exact settings: ${url}`;
   }

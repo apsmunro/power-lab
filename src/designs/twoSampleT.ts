@@ -41,6 +41,9 @@ const fmt2 = (x: number) => x.toFixed(2);
 export const twoSampleT: Design = {
   id: "two-sample-t",
   name: "Two-sample t-test",
+  aka: "≈ linear regression",
+  methodsNote:
+    "This test is identical to the test of the group coefficient in a linear regression of the outcome on a single binary predictor.",
   summary:
     "Compare the means of two independent groups, assuming roughly equal variances. The effect size is Cohen's d: the difference in means divided by the common standard deviation. Unequal group sizes are handled through the allocation ratio.",
   params: [

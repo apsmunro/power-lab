@@ -125,7 +125,7 @@ export function PowerCurve({ design, values, targetPower }: Props) {
         )}
 
         {curves.map((c, i) => (
-          <g key={c.label}>
+          <g key={i}>
             <path d={path(c.pts)} className={c.main ? "curve-main" : "curve-side"} />
             <text
               x={W - M.right + 6}
